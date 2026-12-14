@@ -29,7 +29,7 @@ Interfaz de usuario construida con Angular para visualizar y gestionar informaci
 
 1. Clona el repositorio:
 ```
-git clone https://github.com/megahelio/drugs-to-avoid-frontend.git
+git clone https://github.com/olcasais/drugs-to-avoid-frontend.git
 cd drugs-to-avoid-frontend
 ```
 2. Instala las dependencias:
