@@ -38,3 +38,7 @@ testem.log
 Thumbs.db
 ejemplos.txt
 startBack.bat
+
+# Distribuibles (no versionados)
+distribuibles/*.zip
+distribuibles/Apache24/htdocs/

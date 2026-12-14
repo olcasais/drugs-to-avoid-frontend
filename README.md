@@ -41,3 +41,14 @@ npm install
 ng serve
 ```
 La aplicación estará disponible en http://localhost:4200.
+
+## 📦 Despliegue con Apache (Windows)
+
+Los binarios no se versionan en el repositorio:
+
+1. Descarga **Apache httpd 2.4.60 Win64 (VS17)** de [Apache Lounge](https://www.apachelounge.com/download/)
+   (fichero original: `httpd-2.4.60-240701-win64-VS17.zip`) y descomprímelo en `C:/Apache24`.
+2. Copia la configuración de `distribuibles/Apache24/conf/` (`httpd.conf` y `extra/httpd-vhosts.conf`,
+   con un *virtual host* por idioma: `es.dta.com` y `en.dta.com`).
+3. Genera el build localizado con `ng build --localize` y copia `dist/angular-test-workspace/es-ES` y
+   `dist/angular-test-workspace/en-US` en `C:/Apache24/htdocs/`.
