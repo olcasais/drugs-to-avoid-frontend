@@ -1,54 +1,39 @@
-# 💊 drugs-to-avoid-frontend
+# drugs-to-avoid-frontend
 
-Frontend del proyecto Drugs to Avoid, desarrollado como parte del Grado en Ingeniería Informática.
-## 🧾 Descripción
+Frontend for Drugs to Avoid, an app listing the drugs that the French journal [Prescrire](https://www.prescrire.org/) recommends avoiding because their risks outweigh their benefits. The backend is in a separate repository: [drugs-to-avoid-backend](https://github.com/olcasais/drugs-to-avoid-backend).
 
-Interfaz de usuario construida con Angular para visualizar y gestionar información sobre medicamentos con balance riesgo-beneficio negativo. Incluye soporte para internacionalización.
+Built with Angular 17 and Angular Material, available in Spanish and English. For each drug it shows its indication, a suggested alternative, why it should be avoided and any safety alerts issued by AEMPS, the Spanish medicines agency. From the admin panel you can add and edit drugs, their translations and their alerts.
 
-<img width="1200 " height="800" alt="imagen1" src="https://github.com/user-attachments/assets/96ac00e8-8116-493b-a459-5e4d3a46a3e3" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/96ac00e8-8116-493b-a459-5e4d3a46a3e3" width="680" alt="Drug list with filters by name, ATC code and indication">
+</p>
 
-<img width="1200" height="800" alt="imagen2" src="https://github.com/user-attachments/assets/4990ed6e-22fb-49a0-b2e6-e124188021b3" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4990ed6e-22fb-49a0-b2e6-e124188021b3" width="560" alt="Drug search: indication, suggested alternative, reasons to avoid it and safety alerts">
+</p>
 
-<img width="1200" height="800" alt="imagen3" src="https://github.com/user-attachments/assets/89505230-5b9f-4aac-ba5f-598820f68bcc" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/89505230-5b9f-4aac-ba5f-598820f68bcc" width="560" alt="Admin panel: editing a drug in Spanish and English">
+  <img src="https://github.com/user-attachments/assets/580b2dca-9811-4202-a476-d6f3e4eda4e3" width="170" alt="Editing a drug on mobile">
+</p>
 
-<img width="600" height="800" alt="imagen4" src="https://github.com/user-attachments/assets/580b2dca-9811-4202-a476-d6f3e4eda4e3" />
+## Running locally
 
+Requires Node.js 18.13 or later and a running backend. Set the API URL in `src/app/environments/enviroment.ts` (`dtaUrl`).
 
-## 📁 Estructura del proyecto
-
-   - src/: Código fuente principal de la aplicación Angular.
-   - angular.json: Configuración del proyecto Angular.
-   - package.json: Dependencias y scripts del proyecto.
-
-## 🛠 Requisitos
-
-   - Node.js 14 o superior.
-   - Angular CLI 12 o superior.
-
-## 🚀 Ejecución
-
-1. Clona el repositorio:
-```
+```bash
 git clone https://github.com/olcasais/drugs-to-avoid-frontend.git
 cd drugs-to-avoid-frontend
-```
-2. Instala las dependencias:
-```
 npm install
+npm start
 ```
-3. Ejecuta la aplicación:
-```
-ng serve
-```
-La aplicación estará disponible en http://localhost:4200.
 
-## 📦 Despliegue con Apache (Windows)
+Then open <http://localhost:4200>.
 
-Los binarios no se versionan en el repositorio:
+## Deploying with Apache on Windows
 
-1. Descarga **Apache httpd 2.4.60 Win64 (VS17)** de [Apache Lounge](https://www.apachelounge.com/download/)
-   (fichero original: `httpd-2.4.60-240701-win64-VS17.zip`) y descomprímelo en `C:/Apache24`.
-2. Copia la configuración de `distribuibles/Apache24/conf/` (`httpd.conf` y `extra/httpd-vhosts.conf`,
-   con un *virtual host* por idioma: `es.dta.com` y `en.dta.com`).
-3. Genera el build localizado con `ng build --localize` y copia `dist/angular-test-workspace/es-ES` y
-   `dist/angular-test-workspace/en-US` en `C:/Apache24/htdocs/`.
+Apache itself is not included in the repository.
+
+1. Download Apache httpd 2.4.60 Win64 (VS17) from [Apache Lounge](https://www.apachelounge.com/download/) and extract it to `C:/Apache24`. I used `httpd-2.4.60-240701-win64-VS17.zip`.
+2. Copy `httpd.conf` and `extra/httpd-vhosts.conf` from `distribuibles/Apache24/conf/`. There is one virtual host per language: `es.dta.com` and `en.dta.com`.
+3. Build with `ng build --localize` and copy the `es-ES` and `en-US` folders from `dist/angular-test-workspace/` into `C:/Apache24/htdocs/`.
